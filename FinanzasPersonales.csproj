@@ -123,6 +123,9 @@
       <DependentUpon>ModeloFinanzas.tt</DependentUpon>
     </Compile>
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\RolesController.cs" />
+    <Compile Include="Controllers\UsuariosController.cs" />
+    <Compile Include="Controllers\UsuarioViewModel.cs" />
     <Compile Include="Cuenta.cs">
       <DependentUpon>ModeloFinanzas.tt</DependentUpon>
     </Compile>
@@ -210,6 +213,11 @@
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include="Login.cshtml" />
+    <Content Include="Controllers\Create.cshtml" />
+    <Content Include="Controllers\Delete.cshtml" />
+    <Content Include="Controllers\Edit.cshtml" />
+    <Content Include="Controllers\Index.cshtml" />
+    <Content Include="Controllers\_Campos.cshtml" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />

@@ -1,0 +1,24 @@
+﻿@model FinanzasPersonales.Models.UsuarioViewModel
+@{
+    ViewBag.Title = "Editar usuario";
+    ViewBag.EsEdicion = true;
+}
+
+<h2>Editar usuario</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.UsuarioId)
+            @Html.Partial("_Campos", Model)
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

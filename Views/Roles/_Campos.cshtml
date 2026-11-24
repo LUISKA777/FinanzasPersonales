@@ -1,0 +1,13 @@
+﻿@model FinanzasPersonales.Rol
+
+<div class="mb-3">
+    <label class="form-label" for="Nombre">Nombre</label>
+    @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    <label class="form-label" for="Descripcion">Descripción</label>
+    @Html.TextBoxFor(m => m.Descripcion, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
+</div>

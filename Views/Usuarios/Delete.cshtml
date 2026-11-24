@@ -1,0 +1,23 @@
+﻿@model FinanzasPersonales.Usuario
+@{
+    ViewBag.Title = "Eliminar usuario";
+}
+
+<h2>Eliminar usuario</h2>
+<h4 class="text-danger">¿Seguro que desea eliminar este usuario?</h4>
+
+<dl class="row">
+    <dt class="col-sm-3">Usuario</dt>
+    <dd class="col-sm-9">@Model.NombreUsuario</dd>
+    <dt class="col-sm-3">Nombre completo</dt>
+    <dd class="col-sm-9">@Model.NombreCompleto</dd>
+    <dt class="col-sm-3">Rol</dt>
+    <dd class="col-sm-9">@Model.Rol.Nombre</dd>
+</dl>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

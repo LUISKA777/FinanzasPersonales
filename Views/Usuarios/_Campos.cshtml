@@ -1,0 +1,41 @@
+﻿@model FinanzasPersonales.Models.UsuarioViewModel
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.NombreUsuario, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.NombreUsuario, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.NombreUsuario, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.NombreCompleto, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.NombreCompleto, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.NombreCompleto, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Correo, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Correo, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+    @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+    @if (ViewBag.EsEdicion == true)
+    {
+        <div class="form-text">Déjela vacía para no cambiar la contraseña.</div>
+    }
+    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.RolId, new { @class = "form-label" })
+    @Html.DropDownListFor(m => m.RolId, (SelectList)ViewBag.Roles, "-- Seleccione --", new { @class = "form-select" })
+    @Html.ValidationMessageFor(m => m.RolId, "", new { @class = "text-danger" })
+</div>
+
+<div class="form-check mb-3">
+    @Html.CheckBoxFor(m => m.Activo, new { @class = "form-check-input" })
+    <label class="form-check-label" for="Activo">Activo</label>
+    @Html.ValidationMessageFor(m => m.Activo, "", new { @class = "text-danger" })
+</div>

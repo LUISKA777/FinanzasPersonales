@@ -1,0 +1,22 @@
+﻿@model FinanzasPersonales.Models.UsuarioViewModel
+@{
+    ViewBag.Title = "Nuevo usuario";
+}
+
+<h2>Nuevo usuario</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.Partial("_Campos", Model)
+            <button type="submit" class="btn btn-success">Guardar</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
