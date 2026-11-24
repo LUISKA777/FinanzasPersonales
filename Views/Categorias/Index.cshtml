@@ -1,0 +1,38 @@
+﻿@model IEnumerable<FinanzasPersonales.Categoria>
+@{
+    ViewBag.Title = "Categorías";
+}
+
+<h2>Categorías</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<p>@Html.ActionLink("Nueva categoría", "Create", null, new { @class = "btn btn-success" })</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>
+                    <span class="badge @(item.Tipo == "Ingreso" ? "bg-success" : "bg-danger")">@item.Tipo</span>
+                </td>
+                <td>
+                    @Html.ActionLink("Editar", "Edit", new { id = item.CategoriaId }, new { @class = "btn btn-sm btn-primary" })
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.CategoriaId }, new { @class = "btn btn-sm btn-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

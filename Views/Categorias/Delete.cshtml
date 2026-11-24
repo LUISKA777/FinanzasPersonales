@@ -1,0 +1,21 @@
+﻿@model FinanzasPersonales.Categoria
+@{
+    ViewBag.Title = "Eliminar categoría";
+}
+
+<h2>Eliminar categoría</h2>
+<h4 class="text-danger">¿Seguro que desea eliminar esta categoría?</h4>
+
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Tipo</dt>
+    <dd class="col-sm-9">@Model.Tipo</dd>
+</dl>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

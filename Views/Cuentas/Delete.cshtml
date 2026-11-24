@@ -1,0 +1,23 @@
+﻿@model FinanzasPersonales.Cuenta
+@{
+    ViewBag.Title = "Eliminar cuenta";
+}
+
+<h2>Eliminar cuenta</h2>
+<h4 class="text-danger">¿Seguro que desea eliminar esta cuenta?</h4>
+
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Tipo</dt>
+    <dd class="col-sm-9">@Model.Tipo</dd>
+    <dt class="col-sm-3">Saldo inicial</dt>
+    <dd class="col-sm-9">@Model.SaldoInicial.ToString("N2")</dd>
+</dl>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

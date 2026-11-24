@@ -1,0 +1,19 @@
+﻿@model FinanzasPersonales.Models.CuentaViewModel
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Nombre, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Tipo, new { @class = "form-label" })
+    @Html.DropDownListFor(m => m.Tipo, (SelectList)ViewBag.Tipos, "-- Seleccione --", new { @class = "form-select" })
+    @Html.ValidationMessageFor(m => m.Tipo, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.SaldoInicial, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.SaldoInicial, new { @class = "form-control", type = "number", step = "0.01", min = "0" })
+    @Html.ValidationMessageFor(m => m.SaldoInicial, "", new { @class = "text-danger" })
+</div>

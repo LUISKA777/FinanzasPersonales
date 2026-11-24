@@ -1,0 +1,13 @@
+﻿@model FinanzasPersonales.Models.CategoriaViewModel
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Nombre, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Tipo, new { @class = "form-label" })
+    @Html.DropDownListFor(m => m.Tipo, (SelectList)ViewBag.Tipos, "-- Seleccione --", new { @class = "form-select" })
+    @Html.ValidationMessageFor(m => m.Tipo, "", new { @class = "text-danger" })
+</div>
