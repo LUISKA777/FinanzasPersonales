@@ -1,0 +1,25 @@
+﻿@model FinanzasPersonales.Models.DeudaViewModel
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Descripcion, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Descripcion, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Acreedor, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Acreedor, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Acreedor, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.MontoTotal, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.MontoTotal, new { @class = "form-control", type = "number", step = "0.01", min = "0.01" })
+    @Html.ValidationMessageFor(m => m.MontoTotal, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.FechaVencimiento, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.FechaVencimiento, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    @Html.ValidationMessageFor(m => m.FechaVencimiento, "", new { @class = "text-danger" })
+</div>

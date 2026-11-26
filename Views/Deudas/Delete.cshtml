@@ -1,0 +1,23 @@
+﻿@model FinanzasPersonales.Deuda
+@{
+    ViewBag.Title = "Eliminar deuda";
+}
+
+<h2>Eliminar deuda</h2>
+<h4 class="text-danger">¿Seguro que desea eliminar esta deuda?</h4>
+
+<dl class="row">
+    <dt class="col-sm-3">Descripción</dt>
+    <dd class="col-sm-9">@Model.Descripcion</dd>
+    <dt class="col-sm-3">Acreedor</dt>
+    <dd class="col-sm-9">@Model.Acreedor</dd>
+    <dt class="col-sm-3">Monto</dt>
+    <dd class="col-sm-9">@Model.MontoTotal.ToString("N2")</dd>
+</dl>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

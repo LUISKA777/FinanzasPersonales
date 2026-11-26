@@ -1,0 +1,19 @@
+﻿@model FinanzasPersonales.Models.MetaViewModel
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Nombre, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.MontoObjetivo, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.MontoObjetivo, new { @class = "form-control", type = "number", step = "0.01", min = "0.01" })
+    @Html.ValidationMessageFor(m => m.MontoObjetivo, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.FechaLimite, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.FechaLimite, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    @Html.ValidationMessageFor(m => m.FechaLimite, "", new { @class = "text-danger" })
+</div>

@@ -1,0 +1,34 @@
+﻿@model FinanzasPersonales.Models.TransaccionViewModel
+
+@Html.HiddenFor(m => m.Tipo)
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.CuentaId, new { @class = "form-label" })
+    @Html.DropDownListFor(m => m.CuentaId, (SelectList)ViewBag.Cuentas, "-- Seleccione --", new { @class = "form-select" })
+    @Html.ValidationMessageFor(m => m.CuentaId, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.CategoriaId, new { @class = "form-label" })
+    @Html.DropDownListFor(m => m.CategoriaId, (SelectList)ViewBag.Categorias, "-- Seleccione --", new { @class = "form-select" })
+    @Html.ValidationMessageFor(m => m.CategoriaId, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Monto, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Monto, new { @class = "form-control", type = "number", step = "0.01", min = "0.01" })
+    @Html.ValidationMessageFor(m => m.Monto, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Fecha, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Fecha, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    @Html.ValidationMessageFor(m => m.Fecha, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Descripcion, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Descripcion, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
+</div>

@@ -1,0 +1,23 @@
+﻿@model FinanzasPersonales.Models.MetaViewModel
+@{
+    ViewBag.Title = "Editar meta";
+}
+
+<h2>Editar meta de ahorro</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.MetaId)
+            @Html.Partial("_Campos", Model)
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

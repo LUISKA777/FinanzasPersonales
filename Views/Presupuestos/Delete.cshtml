@@ -1,0 +1,24 @@
+﻿@using FinanzasPersonales.Helpers
+@model FinanzasPersonales.Presupuesto
+@{
+    ViewBag.Title = "Eliminar presupuesto";
+}
+
+<h2>Eliminar presupuesto</h2>
+<h4 class="text-danger">¿Seguro que desea eliminar este presupuesto?</h4>
+
+<dl class="row">
+    <dt class="col-sm-3">Categoría</dt>
+    <dd class="col-sm-9">@Model.Categoria.Nombre</dd>
+    <dt class="col-sm-3">Mes</dt>
+    <dd class="col-sm-9">@Meses.Nombre(Model.Mes) de @Model.Anio</dd>
+    <dt class="col-sm-3">Monto límite</dt>
+    <dd class="col-sm-9">@Model.MontoLimite.ToString("N2")</dd>
+</dl>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}

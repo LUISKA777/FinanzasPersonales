@@ -1,0 +1,81 @@
+﻿@{
+    ViewBag.Title = "Transacciones";
+}
+
+<h2>Transacciones</h2>
+
+@if (TempData["Alerta"] != null)
+{
+    <div class="alert alert-warning">@TempData["Alerta"]</div>
+}
+
+<p>
+    @Html.ActionLink("Nuevo ingreso", "Create", new { tipo = "Ingreso" }, new { @class = "btn btn-success" })
+    @Html.ActionLink("Nuevo gasto", "Create", new { tipo = "Gasto" }, new { @class = "btn btn-danger" })
+</p>
+
+<form id="filtro" class="row g-2 mb-3">
+    <div class="col-md-2">
+        <label class="form-label" for="desde">Desde</label>
+        <input type="date" id="desde" name="desde" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="hasta">Hasta</label>
+        <input type="date" id="hasta" name="hasta" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="cuentaId">Cuenta</label>
+        @Html.DropDownList("cuentaId", (SelectList)ViewBag.Cuentas, "Todas", new { @class = "form-select" })
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="categoriaId">Categoría</label>
+        @Html.DropDownList("categoriaId", (SelectList)ViewBag.Categorias, "Todas", new { @class = "form-select" })
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="tipo">Tipo</label>
+        <select id="tipo" name="tipo" class="form-select">
+            <option value="">Todos</option>
+            <option value="Ingreso">Ingreso</option>
+            <option value="Gasto">Gasto</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary me-2">Buscar</button>
+        <button type="button" id="btnLimpiar" class="btn btn-secondary">Limpiar</button>
+    </div>
+</form>
+
+<div id="resultados"></div>
+
+@section Scripts {
+    <script>
+        // AJAX: pide la lista al servidor sin recargar la página
+        function buscar() {
+            $.ajax({
+                url: '@Url.Action("Buscar", "Transacciones")',
+                type: 'GET',
+                data: $('#filtro').serialize(),
+                success: function (html) {
+                    $('#resultados').html(html);
+                },
+                error: function () {
+                    $('#resultados').html('<div class="alert alert-danger">No se pudo cargar la lista.</div>');
+                }
+            });
+        }
+
+        $(function () {
+            buscar();   // al abrir la pantalla muestra todo
+
+            $('#filtro').on('submit', function (e) {
+                e.preventDefault();
+                buscar();
+            });
+
+            $('#btnLimpiar').on('click', function () {
+                $('#filtro')[0].reset();
+                buscar();
+            });
+        });
+    </script>
+}

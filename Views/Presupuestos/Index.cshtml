@@ -1,0 +1,72 @@
+﻿@using FinanzasPersonales.Helpers
+@model IEnumerable<FinanzasPersonales.Models.PresupuestoListaViewModel>
+@{
+    ViewBag.Title = "Presupuestos";
+}
+
+<h2>Presupuestos</h2>
+
+@if (Model.Any(x => x.Gastado > x.Limite))
+{
+    <div class="alert alert-warning">
+        <strong>¡Alerta!</strong> Superó el presupuesto en:
+        @(string.Join(", ", Model.Where(x => x.Gastado > x.Limite).Select(x => x.Categoria)))
+    </div>
+}
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        @Html.DropDownList("mes", (SelectList)ViewBag.Meses, new { @class = "form-select" })
+    </div>
+    <div class="col-auto">
+        <input type="number" name="anio" value="@ViewBag.Anio" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Ver</button>
+        @Html.ActionLink("Nuevo presupuesto", "Create", null, new { @class = "btn btn-success" })
+    </div>
+</form>
+
+<h5>@Meses.Nombre((int)ViewBag.Mes) de @ViewBag.Anio</h5>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay presupuestos para este mes.</div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Categoría</th>
+                <th class="text-end">Límite</th>
+                <th class="text-end">Gastado</th>
+                <th class="text-end">Disponible</th>
+                <th style="width: 25%;">Uso</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var pct = item.Porcentaje;
+                var color = pct >= 100 ? "bg-danger" : (pct >= 80 ? "bg-warning" : "bg-success");
+                <tr>
+                    <td>@item.Categoria</td>
+                    <td class="text-end">@item.Limite.ToString("N2")</td>
+                    <td class="text-end">@item.Gastado.ToString("N2")</td>
+                    <td class="text-end @(item.Disponible < 0 ? "text-danger" : "")">@item.Disponible.ToString("N2")</td>
+                    <td>
+                        <div class="progress">
+                            <div class="progress-bar @color" style="width: @(Math.Min(100, pct))%">@pct%</div>
+                        </div>
+                    </td>
+                    <td>
+                        @Html.ActionLink("Editar", "Edit", new { id = item.PresupuestoId }, new { @class = "btn btn-sm btn-primary" })
+                        @Html.ActionLink("Eliminar", "Delete", new { id = item.PresupuestoId }, new { @class = "btn btn-sm btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

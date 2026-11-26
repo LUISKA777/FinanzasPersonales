@@ -1,0 +1,25 @@
+﻿@model FinanzasPersonales.Models.PresupuestoViewModel
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.CategoriaId, new { @class = "form-label" })
+    @Html.DropDownListFor(m => m.CategoriaId, (SelectList)ViewBag.Categorias, "-- Seleccione --", new { @class = "form-select" })
+    @Html.ValidationMessageFor(m => m.CategoriaId, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Mes, new { @class = "form-label" })
+    @Html.DropDownListFor(m => m.Mes, (SelectList)ViewBag.MesesLista, new { @class = "form-select" })
+    @Html.ValidationMessageFor(m => m.Mes, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.Anio, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.Anio, new { @class = "form-control", type = "number" })
+    @Html.ValidationMessageFor(m => m.Anio, "", new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(m => m.MontoLimite, new { @class = "form-label" })
+    @Html.TextBoxFor(m => m.MontoLimite, new { @class = "form-control", type = "number", step = "0.01", min = "0.01" })
+    @Html.ValidationMessageFor(m => m.MontoLimite, "", new { @class = "text-danger" })
+</div>

@@ -1,0 +1,23 @@
+﻿@model FinanzasPersonales.MetaAhorro
+@{
+    ViewBag.Title = "Eliminar meta";
+}
+
+<h2>Eliminar meta</h2>
+<h4 class="text-danger">¿Seguro que desea eliminar esta meta?</h4>
+
+<dl class="row">
+    <dt class="col-sm-3">Meta</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Objetivo</dt>
+    <dd class="col-sm-9">@Model.MontoObjetivo.ToString("N2")</dd>
+    <dt class="col-sm-3">Ahorrado</dt>
+    <dd class="col-sm-9">@Model.MontoAhorrado.ToString("N2")</dd>
+</dl>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+}
