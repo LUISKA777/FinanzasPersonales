@@ -1,0 +1,120 @@
+﻿@{
+    ViewBag.Title = "Reportes";
+}
+
+<h2>Reportes</h2>
+
+<div class="row">
+    <!-- REPORTE 1: gastos por categoría -->
+    <div class="col-lg-6 mb-4">
+        <h4>Gastos por categoría</h4>
+        <form id="filtroCat" class="row g-2 mb-3">
+            <div class="col-auto">
+                <label class="form-label" for="desde">Desde</label>
+                <input type="date" id="desde" name="desde" class="form-control" />
+            </div>
+            <div class="col-auto">
+                <label class="form-label" for="hasta">Hasta</label>
+                <input type="date" id="hasta" name="hasta" class="form-control" />
+            </div>
+            <div class="col-auto d-flex align-items-end">
+                <button type="submit" class="btn btn-primary">Ver</button>
+            </div>
+        </form>
+        <div id="sinDatosCat" class="alert alert-info d-none">No hay gastos en ese periodo.</div>
+        <div style="position: relative; height: 320px;">
+            <canvas id="graficoCat"></canvas>
+        </div>
+        <table class="table table-sm mt-3">
+            <tbody id="tablaCat"></tbody>
+        </table>
+    </div>
+
+    <!-- REPORTE 2: ingresos contra gastos -->
+    <div class="col-lg-6 mb-4">
+        <h4>Ingresos contra gastos</h4>
+        <form id="filtroMes" class="row g-2 mb-3">
+            <div class="col-auto">
+                <label class="form-label" for="anio">Año</label>
+                <input type="number" id="anio" name="anio" value="@DateTime.Today.Year" class="form-control" />
+            </div>
+            <div class="col-auto d-flex align-items-end">
+                <button type="submit" class="btn btn-primary">Ver</button>
+            </div>
+        </form>
+        <div style="position: relative; height: 320px;">
+            <canvas id="graficoMes"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/Scripts/chart.umd.js")"></script>
+    <script>
+        var colores = ['#0d6efd', '#dc3545', '#198754', '#ffc107', '#6f42c1', '#fd7e14', '#20c997', '#0dcaf0', '#6c757d', '#d63384'];
+        var graficoCat = null;
+        var graficoMes = null;
+
+        // AJAX: pide al servidor los gastos por categoría (JSON) y dibuja el gráfico
+        function cargarCategorias() {
+            $.getJSON('@Url.Action("GastosPorCategoria", "Reportes")', $('#filtroCat').serialize(), function (datos) {
+                if (graficoCat) { graficoCat.destroy(); graficoCat = null; }
+                $('#tablaCat').empty();
+                $('#sinDatosCat').toggleClass('d-none', datos.length > 0);
+                if (datos.length === 0) { return; }
+
+                var etiquetas = [];
+                var valores = [];
+                $.each(datos, function (i, d) {
+                    etiquetas.push(d.Categoria);
+                    valores.push(d.Total);
+                    $('#tablaCat').append(
+                        $('<tr>').append($('<td>').text(d.Categoria))
+                                 .append($('<td>').addClass('text-end').text(d.Total.toFixed(2))));
+                });
+
+                graficoCat = new Chart(document.getElementById('graficoCat'), {
+                    type: 'doughnut',
+                    data: { labels: etiquetas, datasets: [{ data: valores, backgroundColor: colores }] },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            });
+        }
+
+        // AJAX: pide ingresos y gastos de cada mes y dibuja el gráfico de barras
+        function cargarMeses() {
+            $.getJSON('@Url.Action("IngresosVsGastos", "Reportes")', $('#filtroMes').serialize(), function (datos) {
+                if (graficoMes) { graficoMes.destroy(); graficoMes = null; }
+
+                var meses = [];
+                var ingresos = [];
+                var gastos = [];
+                $.each(datos, function (i, d) {
+                    meses.push(d.Mes);
+                    ingresos.push(d.Ingresos);
+                    gastos.push(d.Gastos);
+                });
+
+                graficoMes = new Chart(document.getElementById('graficoMes'), {
+                    type: 'bar',
+                    data: {
+                        labels: meses,
+                        datasets: [
+                            { label: 'Ingresos', data: ingresos, backgroundColor: '#198754' },
+                            { label: 'Gastos', data: gastos, backgroundColor: '#dc3545' }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+                });
+            });
+        }
+
+        $(function () {
+            cargarCategorias();
+            cargarMeses();
+
+            $('#filtroCat').on('submit', function (e) { e.preventDefault(); cargarCategorias(); });
+            $('#filtroMes').on('submit', function (e) { e.preventDefault(); cargarMeses(); });
+        });
+    </script>
+}

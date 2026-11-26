@@ -117,18 +117,23 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AccesoController.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
-    <Compile Include="AutorizarRolAttribute.cs" />
     <Compile Include="Categoria.cs">
       <DependentUpon>ModeloFinanzas.tt</DependentUpon>
     </Compile>
+    <Compile Include="Controllers\AccesoController.cs" />
+    <Compile Include="Controllers\CategoriasController.cs" />
+    <Compile Include="Controllers\CuentasController.cs" />
+    <Compile Include="Controllers\DeudasController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\MetasController.cs" />
+    <Compile Include="Controllers\PresupuestosController.cs" />
+    <Compile Include="Controllers\ReportesController.cs" />
     <Compile Include="Controllers\RolesController.cs" />
+    <Compile Include="Controllers\TransaccionesController.cs" />
     <Compile Include="Controllers\UsuariosController.cs" />
-    <Compile Include="Controllers\UsuarioViewModel.cs" />
     <Compile Include="Cuenta.cs">
       <DependentUpon>ModeloFinanzas.tt</DependentUpon>
     </Compile>
@@ -138,8 +143,10 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\AutorizarRolAttribute.cs" />
+    <Compile Include="Helpers\Meses.cs" />
+    <Compile Include="Helpers\Seguridad.cs" />
     <Compile Include="IServicioFinanzas.cs" />
-    <Compile Include="LoginViewModel.cs" />
     <Compile Include="MetaAhorro.cs">
       <DependentUpon>ModeloFinanzas.tt</DependentUpon>
     </Compile>
@@ -158,6 +165,15 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ModeloFinanzas.edmx</DependentUpon>
     </Compile>
+    <Compile Include="Models\CategoriaViewModel.cs" />
+    <Compile Include="Models\CuentaViewModel.cs" />
+    <Compile Include="Models\DashboardViewModel.cs" />
+    <Compile Include="Models\DeudaViewModel.cs" />
+    <Compile Include="Models\LoginViewModel.cs" />
+    <Compile Include="Models\MetaViewModel.cs" />
+    <Compile Include="Models\PresupuestoViewModel.cs" />
+    <Compile Include="Models\TransaccionViewModel.cs" />
+    <Compile Include="Models\UsuarioViewModel.cs" />
     <Compile Include="Presupuesto.cs">
       <DependentUpon>ModeloFinanzas.tt</DependentUpon>
     </Compile>
@@ -165,7 +181,6 @@
     <Compile Include="Rol.cs">
       <DependentUpon>ModeloFinanzas.tt</DependentUpon>
     </Compile>
-    <Compile Include="Seguridad.cs" />
     <Compile Include="ServicioFinanzas.svc.cs">
       <DependentUpon>ServicioFinanzas.svc</DependentUpon>
     </Compile>
@@ -193,6 +208,11 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Controllers\Create.cshtml" />
+    <Content Include="Controllers\Delete.cshtml" />
+    <Content Include="Controllers\Edit.cshtml" />
+    <Content Include="Controllers\Index.cshtml" />
+    <Content Include="Controllers\_Campos.cshtml" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
@@ -219,12 +239,6 @@
     <Content Include="Scripts\bootstrap.esm.min.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
-    <Content Include="Login.cshtml" />
-    <Content Include="Controllers\Create.cshtml" />
-    <Content Include="Controllers\Delete.cshtml" />
-    <Content Include="Controllers\Edit.cshtml" />
-    <Content Include="Controllers\Index.cshtml" />
-    <Content Include="Controllers\_Campos.cshtml" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -251,11 +265,9 @@
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="SinPermiso.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Models\" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
